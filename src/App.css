@@ -1,0 +1,206 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  /* Pure white canvas as requested */
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas.hide-cursor {
+  cursor: none;
+}
+
+/* Custom Cursor Ball */
+.cursor-ball {
+  width: 6px;
+  height: 6px;
+  background-color: red;
+  border-radius: 50%;
+
+  /* Fixed positioning so it moves relative to the viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  /* Center the ball precisely on the cursor coordinates */
+  margin-top: -3px;
+  margin-left: -3px;
+
+  /* CRITICAL: Ignore pointer events so it doesn't block clicks */
+  pointer-events: none;
+  z-index: 9999;
+
+  /* Smooth trailing effect: fast follow, slow settle */
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.cursor-ball.hidden {
+  opacity: 0;
+}
+
+/* Video Container */
+.video-container {
+  width: 70vw;
+  aspect-ratio: 16 / 9;
+  background-color: #050508;
+
+  /* Guarantee dead-center placement */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.video-element {
+  /* Using cover or contain depending on if we want full screen or letterbox. 
+     The image shows the video taking most of the screen */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Video Controls Overlay */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Let clicks pass through if they don't hit a button, 
+     but we want to catch them on the buttons */
+  pointer-events: none;
+  color: white;
+  transition: opacity 0.5s ease;
+}
+
+.video-overlay.hidden {
+  opacity: 0;
+}
+
+.video-overlay.hidden * {
+  pointer-events: none !important;
+}
+
+.video-overlay * {
+  pointer-events: auto;
+  /* re-enable clicking on children */
+}
+
+/* Center Controls (Progress bar, play/pause) */
+.center-controls {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  width: 90%;
+  display: flex;
+  align-items: center;
+  transform: translateY(-50%);
+  gap: 15px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.center-controls .control-btn:first-child {
+  margin-right: 25px;
+  /* Distance between play and mute */
+  width: 45px;
+  /* Prevent shifting when changing to Pause */
+  text-align: left;
+}
+
+.center-controls .control-btn:nth-child(2) {
+  margin-right: 30px;
+  /* Distance between mute and progress bar */
+  width: 65px;
+  /* Prevent shifting when changing to Unmute */
+  text-align: left;
+}
+
+.control-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 0;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.control-btn:hover {
+  opacity: 0.8;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 14px;
+  font-family: 'Roboto', sans-serif;
+  opacity: 0;
+  padding: 10px;
+}
+
+.close-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* Progress Bar */
+.progress-container {
+  flex-grow: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #0022ff;
+  /* Vibrant blue from the image */
+  position: relative;
+  transition: width 0.1s linear;
+}
+
+.current-time {
+  position: absolute;
+  left: 100%;
+  top: 15px;
+  /* place below the bar */
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.total-time {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 40px;
+}
